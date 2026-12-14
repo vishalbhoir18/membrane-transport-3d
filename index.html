@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membrane Transport 3D models</title>
+<meta name="description" content="Interactive 3D and AR models of membrane transport proteins for undergraduate microbiology: aquaporin, KcsA, MscL, LacY, the Na+/K+-ATPase, the maltose ABC transporter and the phosphotransferase system.">
+<meta property="og:title" content="Membrane Transport in 3D">
+<meta property="og:description" content="Rotate, zoom and place eight membrane transport proteins in augmented reality.">
+<meta property="og:image" content="https://vishalbhoir18.github.io/membrane-transport-3d/og.jpg">
+<meta property="og:url" content="https://vishalbhoir18.github.io/membrane-transport-3d/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="thumbs/M5_NaK_ATPase_E1.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* VOICE: calm, academic, textbook companion for undergraduate microbiology
+   IDEA: a specimen stage under the lamp: one transport protein at a time, labelled like a museum mount
+   PICTURE: the live 3D model itself, large, on a deep navy stage, with numbered pins
+   COLOUR and TYPE: transport teal #2BB3A3 leads, gradient orange #F59A3C accent, navy stage; Source Serif 4 titles, Inter text
+   LAYOUT: title, model chips in syllabus order, stage + notes side by side; stacked below 900px */
+:root{color-scheme:light dark;--bg:light-dark(#F4F6F4,#0D1522);--ink:light-dark(#16233A,#E7ECF3);--mut:light-dark(#53627A,#9AA6B8);
+--card:light-dark(#FFFFFF,#132036);--line:light-dark(#DCE3E1,#243149);--teal:#2BB3A3;--tealD:light-dark(#11786C,#5FD0C1);--orange:#F59A3C;--stage:#0B1220}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4vw,46px)}h2{font-size:26px}
+a{color:var(--tealD)}
+.band{padding:clamp(22px,3.4vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mut);max-width:70ch;margin:10px 0 0}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:18px 0 6px;scroll-snap-type:x mandatory}
+.chip{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 14px 6px 6px;border-radius:14px;
+ border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;text-align:left}
+.chip img{width:44px;height:44px;object-fit:contain;border-radius:9px;background:#16233D}
+.chip small{display:block;color:var(--mut);font-size:12px;font-weight:500}
+.chip[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
+.chip:focus-visible,.btn:focus-visible,.hs:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;margin-top:16px;align-items:start}
+.stage{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 25%,#1B2B47 0%,var(--stage) 70%);min-height:min(68vh,640px)}
+model-viewer{width:100%;height:min(68vh,640px);--poster-color:transparent;background:transparent}
+.hs{width:26px;height:26px;border-radius:50%;border:2px solid #0B1220;background:var(--teal);color:#04201C;font:700 13px/22px Inter,sans-serif;
+ text-align:center;padding:0;cursor:pointer;box-shadow:0 0 0 3px rgba(43,179,163,.35);position:relative}
+.hs span{display:none;position:absolute;left:32px;top:50%;transform:translateY(-50%);width:max-content;max-width:220px;text-align:left;
+ background:rgba(11,18,32,.93);color:#F1F5F9;border:1px solid rgba(43,179,163,.7);border-radius:8px;padding:4px 8px;font:500 12.5px/1.35 Inter,sans-serif}
+.hs:hover span,.hs:focus-visible span,.hs.on span{display:block}
+.hs[data-visible=false]{opacity:.4}
+.hide-hs .hs{display:none}
+.lbls{list-style:none;padding:0;margin:10px 0 4px}
+.lbls li{display:flex;gap:10px;align-items:flex-start;margin:7px 0}
+.lbls b.n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#04201C;font:700 12px/22px Inter,sans-serif;text-align:center}
+h3{font:600 15px Inter,sans-serif;margin:16px 0 0}
+.bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;pointer-events:none}
+.bar>*{pointer-events:auto}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(16,26,46,.86);color:#F1F5F9;font:600 14px Inter,sans-serif;cursor:pointer}
+.btn.ar{background:var(--orange);color:#231303;border-color:var(--orange)}
+.scale{color:#AFC0D8;font:500 13px Inter,sans-serif;background:rgba(11,18,32,.72);padding:6px 10px;border-radius:9px}
+.side{position:absolute;left:12px;top:12px;color:#C9D6E6;font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(11,18,32,.6);padding:6px 10px;border-radius:9px}
+.prog{position:absolute;top:0;left:0;height:3px;background:var(--teal);width:0;transition:width .2s}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px}
+.notes h2{margin-bottom:4px}.kicker{color:var(--tealD);font-weight:600;font-size:14px;margin:0 0 6px}
+.pdb{color:var(--mut);font-size:14px;margin:2px 0 0}
+.notes ul{padding-left:1.1em;margin:12px 0}.notes li{margin:6px 0}
+.key{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;padding:0;list-style:none;font-size:13px;color:var(--mut)}
+.key li{display:flex;align-items:center;gap:6px;margin:0}
+.sw{width:13px;height:13px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.18)}
+.phone{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px;color:var(--mut)}
+.phone img{width:112px;height:112px;flex:none;background:#fff;border-radius:10px;padding:6px}
+@media(pointer:coarse),(max-width:900px){.phone{display:none}}
+.ar-help{font-size:14px;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.ar-help code{font-size:12.5px;word-break:break-all}
+.foot{color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+.foot a{color:inherit}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.stage,model-viewer{min-height:0;height:56vh}}
+@media(max-width:600px){.scale,.side{display:none}}
+@media(prefers-reduced-motion:reduce){.prog{transition:none}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+ <h1>Membrane Transport in 3D</h1>
+ <p class="lede">Eight protein models that go with the notes and animations on membrane transport, in syllabus order: from water and ion channels to carriers, pumps, the shock-sensitive maltose system and the phosphotransferase system. Drag to rotate, pinch or scroll to zoom, and tap a numbered pin to name that part. On a phone, <b>View in your room</b> places the model on your desk in augmented reality.</p>
+ <div class="chips" id="chips" role="toolbar" aria-label="Choose a model"></div>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap">
+ <div class="grid">
+  <div class="stage" id="stage">
+   <div class="prog" id="prog"></div>
+   <span class="side" id="side"></span>
+   <model-viewer id="mv" camera-controls touch-action="pan-y" shadow-intensity="0.9" exposure="1.05" environment-image="neutral"
+     ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" interaction-prompt="auto" alt="3D model of a membrane transport protein">
+     <button slot="ar-button" class="btn ar" style="position:absolute;right:12px;top:12px">View in your room</button>
+   </model-viewer>
+   <div class="bar"><span class="scale">1 cm in AR ≈ 0.25 nm</span><button class="btn" id="tog" aria-pressed="true">Hide labels</button></div>
+  </div>
+  <article class="notes" id="notes" aria-live="polite"></article>
+ </div>
+</div></main>
+<footer class="band" style="padding-top:0"><div class="wrap foot">
+ <span>Vishal Bhoir · Notes, animations and more: <a href="https://linktr.ee/thebioway">linktr.ee/thebioway</a></span>
+ <span>Structures from the RCSB Protein Data Bank (membrane orientations from OPM): 1RC2, 1K4C, 2OAR, 1PV7, 3WGU, 2R6G, 3EZA, 1GGR. Built in Blender with Molecular Nodes; shown with Google's model-viewer.</span>
+</div></footer>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
+<script>
+{
+const MEM=['Membrane core (outside is up)','#F3E3B5'];
+const M=[
+ {id:'M1_aquaporin_AqpZ',slug:'aqpz',name:'Aquaporin Z',short:'Water channel',pdb:'1RC2',kicker:'Diffusion through membranes · water channel',
+  title:'Aquaporin Z tetramer from <i>E. coli</i>',orbit:'0deg 72deg auto',side:true,
+  key:[['Four subunits','#4E8FE0'],['NPA motifs','#FFB03B'],['ar/R arginine','#E8604C'],MEM],
+  pts:['Four subunits, and <b>each subunit has its own water pore</b>: look down from the top to find all four.',
+   'Water crosses in <b>single file</b>, up to about a billion molecules per second per pore, always down its osmotic gradient.',
+   'The two <b>NPA motifs</b> meet in the middle of the membrane; they turn each water molecule and break the hydrogen-bond chain, so protons cannot hop through.',
+   'The <b>ar/R filter</b> (aromatic/arginine) is the narrowest point: it excludes larger solutes, and its positive charge repels H₃O⁺ and other cations.']},
+ {id:'M2_KcsA_potassium_channel',slug:'kcsa',name:'KcsA',short:'K⁺ channel',pdb:'1K4C',kicker:'Diffusion of ions · ion channel',
+  title:'KcsA K⁺ channel of <i>Streptomyces lividans</i>',orbit:'0deg 80deg auto',side:true,
+  key:[['Four subunits','#22A699'],['Selectivity filter','#FFD23F'],['K⁺ ions','#3DD68C'],MEM],
+  pts:['Four subunits surround a <b>single central pore</b>; from the side the channel looks like an inverted cone.',
+   'The <b>selectivity filter</b> (TVGYG) lines the pore with backbone carbonyl oxygens that replace the water shell of K⁺ exactly; Na⁺ is too small to be held, so K⁺ passes more than 1000 times better.',
+   'K⁺ ions sit in <b>single file</b>; their mutual repulsion pushes them through at about 10⁸ ions per second.',
+   'The inner helices cross at the cytoplasmic side to form the <b>gate</b>, closed in this structure. KcsA is opened by acidic pH on its cytoplasmic side.']},
+ {id:'M3_MscL_mechanosensitive_channel',slug:'mscl',name:'MscL',short:'Mechanosensitive',pdb:'2OAR',kicker:'Diffusion of ions · mechano-gated channel',
+  title:'MscL of <i>Mycobacterium tuberculosis</i> (closed)',orbit:'0deg 78deg auto',side:true,
+  key:[['Five subunits','#B47AE6'],MEM],
+  pts:['A <b>pentamer</b>: each subunit has two transmembrane helices, and the cytoplasmic helices form a bundle below the membrane.',
+   'MscL is gated by <b>tension in the bilayer</b>, not by a ligand or voltage. When a cell in a hypotonic medium swells, the stretched membrane pulls on the helices.',
+   'The helices tilt and the pore opens to about 3 nm: one of the largest pores known.',
+   'Ions and small solutes rush out, relieving turgor before the cell bursts: an <b>emergency release valve</b> after osmotic downshock.']},
+ {id:'M4_LacY_lactose_permease',slug:'lacy',name:'LacY',short:'H⁺ symporter',pdb:'1PV7',kicker:'Active transport · symport (secondary)',
+  title:'LacY lactose permease of <i>E. coli</i>',orbit:'0deg 80deg auto',side:true,
+  key:[['N-terminal half','#4C9BE8'],['C-terminal half','#8EC3F5'],['Sugar-binding residues','#FFB03B'],['Proton-pathway residues','#E8604C'],['TDG sugar','#9A9A9A'],MEM],
+  pts:['Twelve transmembrane helices in <b>two six-helix halves</b>, with the sugar-binding site between them.',
+   'A <b>symporter</b>: one H⁺ enters with each lactose, so the proton-motive force drives lactose uphill (secondary active transport).',
+   'This is the <b>inward-facing</b> state, open to the cytoplasm. By alternating access, the two halves rock about the binding site to open it to one side, then the other.',
+   'The lactose analogue <b>TDG</b> is held by Glu126 and Arg144 (orange); Glu269, Arg302 and His322 (red) take part in proton coupling.']},
+ {id:'M5_NaK_ATPase_E1',slug:'nak-atpase',name:'Na⁺/K⁺-ATPase',short:'P-type pump',pdb:'3WGU',kicker:'ATPases and transport · primary active',
+  title:'Na⁺/K⁺-ATPase in the E1 state (pig kidney)',orbit:'0deg 80deg auto',side:true,
+  key:[['A domain','#F2C94C'],['N domain','#E8604C'],['P domain','#4C7BE8'],['Membrane helices','#93A9CC'],['Asp369','#FFE14D'],['β subunit','#F29A4A'],['γ subunit','#7ED6A0'],['Na⁺','#F0563A'],MEM],
+  pts:['A <b>P-type ATPase</b>: the α subunit carries the ion sites and three cytoplasmic domains: A (actuator), N (binds ATP) and P (phosphorylation).',
+   'Here <b>three Na⁺</b> are trapped (occluded) in the membrane domain, with ADP and an aluminium fluoride that mimics phosphate: the moment of phosphorylation.',
+   'Phosphorylation of <b>Asp369</b> (E1–P) flips the pump to E2–P, which opens to the outside and releases Na⁺; two K⁺ then bind and are carried in.',
+   'Each cycle moves <b>3 Na⁺ out and 2 K⁺ in per ATP</b>: one net positive charge leaves, so the pump is electrogenic. The β subunit is needed to fold the pump and bring it to the membrane.']},
+ {id:'M6_maltose_ABC_transporter_MalEFGK2',slug:'maltose',name:'MalFGK₂–MalE',short:'Shock-sensitive',pdb:'2R6G',kicker:'Shock-sensitive system · ABC importer',
+  title:'Maltose transporter MalFGK₂ with MalE',orbit:'0deg 80deg auto',side:true,
+  key:[['MalE','#F2B630'],['MalF','#4FA3E0'],['MalG','#6FC3B8'],['MalK dimer','#E8604C'],['ATP phosphate','#FF9A1F'],['Maltose and ATP carbon','#9A9A9A'],MEM],
+  pts:['<b>MalE</b>, the periplasmic maltose-binding protein, captures maltose and docks onto the transporter from outside.',
+   '<b>MalF and MalG</b> span the membrane; the <b>MalK dimer</b> below binds and hydrolyses ATP, two ATP per maltose.',
+   'This structure is caught mid-cycle: ATP bound between the MalK subunits, the transporter open to the outside and maltose handed into its cavity.',
+   'Cold <b>osmotic shock</b> releases MalE from the periplasm, and maltose uptake stops: the system is <b>shock-sensitive</b>. LacY, which needs no binding protein, keeps working.']},
+ {id:'M7_PTS_EI_HPr',slug:'ei-hpr',name:'Enzyme I–HPr',short:'PTS step 1',pdb:'3EZA',kicker:'Phosphotransferase system · general proteins',
+  title:'Enzyme I (N-terminal domain) with HPr',orbit:'20deg 70deg auto',side:false,
+  key:[['Enzyme I','#3D6FD9'],['HPr','#57CC8A'],['His189 and His15','#FFB000']],
+  pts:['<b>PEP</b> phosphorylates Enzyme I on <b>His189</b>; pyruvate is released.',
+   'EI~P then hands the phosphoryl group to <b>His15 of HPr</b>. Find the two histidines facing each other at the interface.',
+   'EI and HPr are the <b>general</b> PTS proteins: they serve every PTS sugar. Sugar specificity comes later, from Enzyme II.']},
+ {id:'M8_PTS_IIAGlc_HPr',slug:'iia-hpr',name:'IIA<sup>Glc</sup>–HPr',short:'PTS step 2',pdb:'1GGR',kicker:'Phosphotransferase system · glucose-specific EII',
+  title:'IIA<sup>Glc</sup> with HPr',orbit:'20deg 70deg auto',side:false,
+  key:[['IIA(Glc)','#F0875A'],['HPr','#57CC8A'],['His90 and His15','#FFB000']],
+  pts:['HPr~P docks onto IIA<sup>Glc</sup> and passes the phosphoryl group from <b>His15</b> to <b>His90</b>.',
+   'IIA<sup>Glc</sup>~P passes it on to Cys421 of IIB<sup>Glc</sup>, which phosphorylates glucose as it enters through IIC<sup>Glc</sup>: group translocation.',
+   'The same face of <b>unphosphorylated</b> IIA<sup>Glc</sup> binds LacY and blocks lactose uptake (inducer exclusion); IIA<sup>Glc</sup>~P activates adenylate cyclase (cAMP–CRP).']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mv=document.getElementById('mv'),notes=document.getElementById('notes'),chips=document.getElementById('chips'),prog=document.getElementById('prog'),side=document.getElementById('side');
+const base=location.origin+location.pathname;
+let HS={};
+chips.innerHTML=M.map((m,i)=>`<button class="chip" data-i="${i}" aria-pressed="false"><img alt="" src="thumbs/${m.id}.webp" width="44" height="44"><span>${i+1}. ${m.name}<small>${esc(m.short)}</small></span></button>`).join('');
+function show(i){
+ const m=M[i];
+ for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.i==i);
+ mv.querySelectorAll('.hs').forEach(e=>e.remove());
+ mv.poster=`posters/${m.id}.webp`;mv.iosSrc=`models/${m.id}.usdz`;mv.src=`models/${m.id}.glb`;mv.cameraOrbit=m.orbit;mv.alt=`3D model: ${m.title.replace(/<[^>]+>/g,'')}`;
+ side.textContent=m.side?'Outside ↑ · Cytoplasm ↓':'Cytoplasmic proteins';
+ const hs=HS[m.id]||[];
+ hs.forEach((h,k)=>{const b=document.createElement('button');b.className='hs';b.slot=`hotspot-${k}`;b.type='button';
+   b.dataset.position=h.pos.join('m ')+'m';b.setAttribute('aria-label',h.label);b.textContent=k+1;
+   const t=document.createElement('span');t.textContent=h.label;b.appendChild(t);
+   b.addEventListener('click',()=>{const was=b.classList.contains('on');mv.querySelectorAll('.hs.on').forEach(x=>x.classList.remove('on'));if(!was)b.classList.add('on')});
+   mv.appendChild(b)});
+ notes.innerHTML=`<p class="kicker">${i+1} of ${M.length} · ${esc(m.kicker)}</p><h2>${m.title}</h2>
+  <p class="pdb">PDB <a href="https://www.rcsb.org/structure/${m.pdb}" target="_blank" rel="noopener">${m.pdb}</a> · Download <a href="models/${m.id}.glb" download>GLB</a> · <a href="models/${m.id}.usdz" download>USDZ</a></p>
+  <ul class="key">${m.key.map(([n,c])=>`<li><span class="sw" style="background:${c}"></span>${esc(n)}</li>`).join('')}</ul>
+  ${hs.length?`<h3>Numbered labels</h3><ol class="lbls">${hs.map((h,k)=>`<li><b class="n">${k+1}</b>${esc(h.label)}</li>`).join('')}</ol>`:''}
+  <h3>Key points</h3><ul>${m.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
+  <div class="phone"><img src="qr/${m.slug}.png" alt="QR code that opens this model on a phone"><span><b>Open on your phone.</b> Scan to load this model on a phone or tablet, then tap <i>View in your room</i> for augmented reality.</span></div>
+  <p class="ar-help"><b>Augmented reality.</b> On an Android phone (Chrome) or an iPhone or iPad (Safari), tap <i>View in your room</i>, point the camera at a table and pinch to resize. Direct link to this model: <code>${esc(base)}#${m.slug}</code></p>`;
+ try{localStorage.setItem('mt3d',i)}catch(e){}
+ if(location.hash!=='#'+m.slug)history.replaceState(null,'','#'+m.slug);
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show(+b.dataset.i)});
+chips.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const cur=[...chips.children].findIndex(b=>b.getAttribute('aria-pressed')==='true');
+ const n=(cur+(e.key==='ArrowRight'?1:M.length-1))%M.length;show(n);chips.children[n].focus();chips.children[n].scrollIntoView({block:'nearest',inline:'nearest'})});
+document.getElementById('tog').addEventListener('click',e=>{const st=document.getElementById('stage');const on=st.classList.toggle('hide-hs');
+ e.target.textContent=on?'Show labels':'Hide labels';e.target.setAttribute('aria-pressed',!on)});
+mv.addEventListener('progress',e=>{const p=e.detail.totalProgress;prog.style.width=(p*100)+'%';prog.style.opacity=p>=1?0:1});
+function pick(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();return M.findIndex(m=>m.slug===h||m.id.toLowerCase()===h)}
+function start(){
+ let i=pick();
+ if(i<0){try{i=+(localStorage.getItem('mt3d')||0)}catch(e){i=0}}
+ show(Math.min(Math.max(i||0,0),M.length-1));
+ chips.children[Math.min(Math.max(i||0,0),M.length-1)].scrollIntoView({block:'nearest',inline:'nearest'});
+}
+fetch('hotspots.json').then(r=>r.json()).then(d=>{for(const k in d)HS[k]=d[k].hotspots;start()}).catch(()=>start());
+window.addEventListener('hashchange',()=>{const i=pick();if(i>=0)show(i)});
+}
+</script>
+</body>
+</html>

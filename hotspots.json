@@ -1,0 +1,394 @@
+{
+ "M1_aquaporin_AqpZ": {
+  "size": [
+   0.352,
+   0.207,
+   0.352
+  ],
+  "hotspots": [
+   {
+    "label": "NPA motifs: two short helices meet here, mid-membrane",
+    "pos": [
+     0.0005,
+     0.1039,
+     0.1003
+    ]
+   },
+   {
+    "label": "ar/R filter: Arg189 blocks protons and ions",
+    "pos": [
+     0.0138,
+     0.1216,
+     0.0926
+    ]
+   },
+   {
+    "label": "One of four subunits, each with its own water pore",
+    "pos": [
+     -0.0076,
+     0.1598,
+     0.1324
+    ]
+   },
+   {
+    "label": "Hydrophobic core of the membrane (outside is up)",
+    "pos": [
+     0.1759,
+     0.1115,
+     0.0
+    ]
+   }
+  ]
+ },
+ "M2_KcsA_potassium_channel": {
+  "size": [
+   0.27,
+   0.245,
+   0.27
+  ],
+  "hotspots": [
+   {
+    "label": "Selectivity filter (TVGYG)",
+    "pos": [
+     -0.0026,
+     0.1532,
+     0.0203
+    ]
+   },
+   {
+    "label": "K⁺ ions queue in single file",
+    "pos": [
+     0.0,
+     0.2286,
+     0.0
+    ]
+   },
+   {
+    "label": "Inner helices cross: the closed gate",
+    "pos": [
+     0.0,
+     0.012,
+     0.0
+    ]
+   },
+   {
+    "label": "Hydrophobic core of the membrane",
+    "pos": [
+     0.1352,
+     0.127,
+     0.0
+    ]
+   }
+  ]
+ },
+ "M3_MscL_mechanosensitive_channel": {
+  "size": [
+   0.275,
+   0.346,
+   0.275
+  ],
+  "hotspots": [
+   {
+    "label": "Five subunits form the pentamer",
+    "pos": [
+     0.0167,
+     0.2889,
+     0.0908
+    ]
+   },
+   {
+    "label": "Transmembrane helices tilt under tension",
+    "pos": [
+     0.0934,
+     0.2886,
+     0.0121
+    ]
+   },
+   {
+    "label": "Cytoplasmic helix bundle",
+    "pos": [
+     -0.0137,
+     0.0054,
+     0.0305
+    ]
+   },
+   {
+    "label": "Hydrophobic core of the membrane",
+    "pos": [
+     0.1375,
+     0.2367,
+     0.0
+    ]
+   }
+  ]
+ },
+ "M4_LacY_lactose_permease": {
+  "size": [
+   0.301,
+   0.233,
+   0.301
+  ],
+  "hotspots": [
+   {
+    "label": "Sugar (TDG) in the central cavity",
+    "pos": [
+     0.0044,
+     0.1129,
+     -0.0075
+    ]
+   },
+   {
+    "label": "Glu126 and Arg144 bind the sugar",
+    "pos": [
+     -0.031,
+     0.0889,
+     -0.0143
+    ]
+   },
+   {
+    "label": "Glu269, Arg302, His322: the proton pathway",
+    "pos": [
+     0.0322,
+     0.1426,
+     -0.0372
+    ]
+   },
+   {
+    "label": "N-terminal six helices",
+    "pos": [
+     -0.1103,
+     0.0869,
+     -0.0081
+    ]
+   },
+   {
+    "label": "C-terminal six helices",
+    "pos": [
+     0.113,
+     0.0977,
+     0.0105
+    ]
+   },
+   {
+    "label": "Cavity open to the cytoplasm (inward-facing)",
+    "pos": [
+     0.0,
+     0.03,
+     0.0
+    ]
+   }
+  ]
+ },
+ "M5_NaK_ATPase_E1": {
+  "size": [
+   0.398,
+   0.619,
+   0.398
+  ],
+  "hotspots": [
+   {
+    "label": "Three Na⁺ bound in the membrane domain",
+    "pos": [
+     -0.0103,
+     0.3635,
+     0.0029
+    ]
+   },
+   {
+    "label": "Asp369: phosphorylated in each cycle",
+    "pos": [
+     -0.0104,
+     0.1758,
+     0.0099
+    ]
+   },
+   {
+    "label": "ADP bound to the N domain",
+    "pos": [
+     -0.0025,
+     0.1438,
+     -0.0031
+    ]
+   },
+   {
+    "label": "A domain (actuator)",
+    "pos": [
+     0.1575,
+     0.1469,
+     -0.0179
+    ]
+   },
+   {
+    "label": "N domain (binds ATP)",
+    "pos": [
+     0.0573,
+     0.0878,
+     0.0894
+    ]
+   },
+   {
+    "label": "P domain (phosphorylation)",
+    "pos": [
+     -0.1239,
+     0.1237,
+     0.0578
+    ]
+   },
+   {
+    "label": "β subunit (outside)",
+    "pos": [
+     -0.0889,
+     0.5351,
+     0.1019
+    ]
+   },
+   {
+    "label": "γ subunit (FXYD)",
+    "pos": [
+     0.0695,
+     0.3192,
+     0.0979
+    ]
+   }
+  ]
+ },
+ "M6_maltose_ABC_transporter_MalEFGK2": {
+  "size": [
+   0.465,
+   0.628,
+   0.465
+  ],
+  "hotspots": [
+   {
+    "label": "MalE, the maltose-binding protein (periplasm)",
+    "pos": [
+     -0.0061,
+     0.5214,
+     0.0825
+    ]
+   },
+   {
+    "label": "Maltose in the transporter cavity",
+    "pos": [
+     -0.0184,
+     0.3622,
+     0.0095
+    ]
+   },
+   {
+    "label": "MalF (membrane domain)",
+    "pos": [
+     0.1525,
+     0.3981,
+     0.019
+    ]
+   },
+   {
+    "label": "MalG (membrane domain)",
+    "pos": [
+     -0.1201,
+     0.3004,
+     -0.0255
+    ]
+   },
+   {
+    "label": "ATP between the two MalK subunits",
+    "pos": [
+     0.0118,
+     0.1778,
+     0.047
+    ]
+   },
+   {
+    "label": "MalK dimer: the ATPase (cytoplasm)",
+    "pos": [
+     0.0108,
+     0.0531,
+     0.1509
+    ]
+   }
+  ]
+ },
+ "M7_PTS_EI_HPr": {
+  "size": [
+   0.209,
+   0.182,
+   0.29
+  ],
+  "hotspots": [
+   {
+    "label": "Enzyme I, N-terminal domain",
+    "pos": [
+     -0.0846,
+     0.0597,
+     0.1441
+    ]
+   },
+   {
+    "label": "HPr",
+    "pos": [
+     0.0853,
+     0.1387,
+     0.0221
+    ]
+   },
+   {
+    "label": "His189 of EI: carries the phosphoryl group",
+    "pos": [
+     0.009,
+     0.0924,
+     0.0315
+    ]
+   },
+   {
+    "label": "His15 of HPr: receives it",
+    "pos": [
+     0.0405,
+     0.1168,
+     0.0032
+    ]
+   }
+  ]
+ },
+ "M8_PTS_IIAGlc_HPr": {
+  "size": [
+   0.188,
+   0.2,
+   0.129
+  ],
+  "hotspots": [
+   {
+    "label": "IIA(Glc)",
+    "pos": [
+     0.0513,
+     0.1164,
+     0.0503
+    ]
+   },
+   {
+    "label": "HPr",
+    "pos": [
+     -0.0652,
+     0.0877,
+     0.0551
+    ]
+   },
+   {
+    "label": "His90 of IIA(Glc): receives the phosphoryl group",
+    "pos": [
+     0.0148,
+     0.1308,
+     0.0024
+    ]
+   },
+   {
+    "label": "His15 of HPr: gives it",
+    "pos": [
+     -0.0295,
+     0.1155,
+     0.0193
+    ]
+   }
+  ]
+ }
+}
